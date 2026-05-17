@@ -1,0 +1,363 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>MadhuVachan | ApiHive Experiential Twin</title>
+    <meta
+      name="description"
+      content="MadhuVachan is an immersive hackathon proof-of-concept for ApiHive, visualizing bee colony health, biodiversity, and forest intelligence."
+    />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Playfair+Display:wght@600;700&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="/src/styles.css" />
+  </head>
+  <body>
+    <div class="loading-veil" id="loadingVeil" aria-hidden="true">
+      <span></span>
+      <strong>MadhuVachan</strong>
+    </div>
+    <canvas id="ambientField" aria-hidden="true"></canvas>
+    <div class="global-honeycomb" aria-hidden="true"></div>
+    <div class="app-shell">
+      <header class="topbar" aria-label="Primary">
+        <a class="brand" href="#hero" aria-label="MadhuVachan home">
+          <span class="brand-mark" aria-hidden="true"></span>
+          <span>
+            <strong>MadhuVachan</strong>
+            <small>ApiHive demo layer</small>
+          </span>
+        </a>
+        <nav>
+          <a href="#twin">Twin</a>
+          <a href="#forest">Forest</a>
+          <a href="#analytics">Analytics</a>
+          <a href="#voice">Voice</a>
+        </nav>
+        <button class="icon-button" id="soundToggle" type="button" aria-label="Toggle sonic pulse">
+          <span aria-hidden="true">o</span>
+        </button>
+      </header>
+
+      <main>
+        <section class="hero" id="hero">
+          <canvas id="heroField" aria-hidden="true"></canvas>
+          <div class="hero-grain" aria-hidden="true"></div>
+          <div class="hero-copy">
+            <p class="eyebrow">Hackathon prototype for the ApiHive ecosystem</p>
+            <h1>MadhuVachan</h1>
+            <p class="hero-line">
+              A living interface into the consciousness and health of a bee colony.
+            </p>
+            <div class="hero-actions">
+              <a class="primary-action" href="#twin">Enter hive twin</a>
+              <a class="secondary-action" href="#forest">Trace forest signal</a>
+            </div>
+          </div>
+          <aside class="hero-console" aria-label="Live colony summary">
+            <div>
+              <span>Colony state</span>
+              <strong id="colonyState">Regenerative</strong>
+            </div>
+            <div>
+              <span>ApiHive scope</span>
+              <strong>Future platform</strong>
+            </div>
+            <div>
+              <span>MadhuVachan scope</span>
+              <strong>Experiential POC</strong>
+            </div>
+          </aside>
+          <div class="scroll-hint" aria-hidden="true">Digital twin below</div>
+        </section>
+
+        <section class="twin-section" id="twin">
+          <div id="apiHiveTwinEngine"></div>
+        </section>
+
+        <section class="forest-section" id="forest">
+          <div class="section-heading compact">
+            <p class="eyebrow">Forest Coverage Intelligence Network</p>
+            <h2>A futuristic biodiversity monitoring command center for the ApiHive ecosystem vision.</h2>
+          </div>
+          <div class="forest-command-grid">
+            <div class="forest-network" id="forestNetwork" aria-label="Simulated forest coverage intelligence network">
+              <canvas id="forestDataCanvas" aria-hidden="true"></canvas>
+              <svg class="forest-svg" viewBox="0 0 1000 640" role="img" aria-label="Kerala inspired simulated forest terrain with pollination coverage zones">
+                <defs>
+                  <linearGradient id="terrainGradient" x1="0" x2="1" y1="0" y2="1">
+                    <stop offset="0%" stop-color="#122f21" />
+                    <stop offset="46%" stop-color="#0b1b14" />
+                    <stop offset="100%" stop-color="#050806" />
+                  </linearGradient>
+                  <radialGradient id="amberNode" cx="50%" cy="50%" r="50%">
+                    <stop offset="0%" stop-color="#fff1b6" stop-opacity="1" />
+                    <stop offset="38%" stop-color="#f7b733" stop-opacity="0.78" />
+                    <stop offset="100%" stop-color="#f7b733" stop-opacity="0" />
+                  </radialGradient>
+                  <filter id="softGlow">
+                    <feGaussianBlur stdDeviation="5" result="blur" />
+                    <feMerge>
+                      <feMergeNode in="blur" />
+                      <feMergeNode in="SourceGraphic" />
+                    </feMerge>
+                  </filter>
+                </defs>
+
+                <rect width="1000" height="640" fill="#020403" />
+                <path class="terrain-body" d="M116 568 C69 470 77 350 132 253 C187 157 286 74 420 53 C574 28 724 68 839 164 C938 247 984 367 944 479 C904 592 764 621 623 596 C498 575 377 602 264 613 C198 620 151 609 116 568 Z" />
+                <path class="terrain-ridge ridge-a" d="M146 454 C253 383 332 389 430 327 C551 250 665 230 850 268" />
+                <path class="terrain-ridge ridge-b" d="M164 296 C266 266 345 287 456 225 C562 166 660 142 811 171" />
+                <path class="terrain-ridge ridge-c" d="M243 548 C333 487 453 485 574 426 C682 373 768 364 918 411" />
+                <path class="forest-boundary" d="M116 568 C69 470 77 350 132 253 C187 157 286 74 420 53 C574 28 724 68 839 164 C938 247 984 367 944 479 C904 592 764 621 623 596 C498 575 377 602 264 613 C198 620 151 609 116 568 Z" />
+
+                <g class="heatmap-layer">
+                  <ellipse class="heat heat-a" cx="288" cy="328" rx="158" ry="104" />
+                  <ellipse class="heat heat-b" cx="602" cy="276" rx="192" ry="120" />
+                  <ellipse class="heat heat-c" cx="700" cy="464" rx="168" ry="92" />
+                  <ellipse class="heat heat-d" cx="412" cy="510" rx="148" ry="78" />
+                </g>
+
+                <g class="coverage-zones">
+                  <circle class="coverage zone-a" cx="284" cy="342" r="118" />
+                  <circle class="coverage zone-b" cx="570" cy="286" r="144" />
+                  <circle class="coverage zone-c" cx="732" cy="452" r="126" />
+                  <circle class="coverage zone-d" cx="418" cy="506" r="92" />
+                </g>
+
+                <g class="connection-lines">
+                  <path d="M284 342 C382 259 472 247 570 286" />
+                  <path d="M570 286 C653 330 688 370 732 452" />
+                  <path d="M284 342 C314 444 348 486 418 506" />
+                  <path d="M418 506 C532 548 642 534 732 452" />
+                  <path d="M570 286 C538 393 493 455 418 506" />
+                </g>
+
+                <g class="node-layer">
+                  <g class="eco-node active" data-node-name="Silent Valley Canopy" data-health="91" data-density="86" data-stability="88" data-biodiversity="94" data-activity="82" transform="translate(284 342)">
+                    <circle class="node-aura" r="38" />
+                    <circle class="node-core" r="8" />
+                  </g>
+                  <g class="eco-node" data-node-name="Cardamom Hill Bloom" data-health="84" data-density="92" data-stability="79" data-biodiversity="89" data-activity="91" transform="translate(570 286)">
+                    <circle class="node-aura" r="44" />
+                    <circle class="node-core" r="8" />
+                  </g>
+                  <g class="eco-node" data-node-name="Periyar Wet Forest" data-health="78" data-density="74" data-stability="82" data-biodiversity="87" data-activity="76" transform="translate(732 452)">
+                    <circle class="node-aura" r="40" />
+                    <circle class="node-core" r="8" />
+                  </g>
+                  <g class="eco-node" data-node-name="Western Ghats Edge" data-health="68" data-density="71" data-stability="73" data-biodiversity="81" data-activity="69" transform="translate(418 506)">
+                    <circle class="node-aura" r="34" />
+                    <circle class="node-core" r="8" />
+                  </g>
+                </g>
+
+                <g class="satellite-grid" aria-hidden="true">
+                  <path d="M100 160 H900 M86 280 H938 M74 400 H960 M128 520 H868" />
+                  <path d="M210 82 V592 M380 50 V616 M550 58 V602 M720 94 V580 M870 204 V508" />
+                </g>
+              </svg>
+              <div class="forest-scanline" aria-hidden="true"></div>
+              <div class="network-caption">
+                <span>Simulated ApiHive ecosystem mesh</span>
+                <strong id="activeForestNode">Silent Valley Canopy</strong>
+              </div>
+            </div>
+            <aside class="forest-telemetry-panel">
+              <div class="panel-header">
+                <span>Coverage intelligence</span>
+                <strong id="coverageValue">91%</strong>
+              </div>
+              <div class="telemetry-stack">
+                <article data-metric="health"><span>Forest Health</span><strong>91%</strong><i style="--level: 91%"></i></article>
+                <article data-metric="density"><span>Pollination Density</span><strong>86%</strong><i style="--level: 86%"></i></article>
+                <article data-metric="stability"><span>Hive Stability</span><strong>88%</strong><i style="--level: 88%"></i></article>
+                <article data-metric="biodiversity"><span>Biodiversity Index</span><strong>94%</strong><i style="--level: 94%"></i></article>
+                <article data-metric="activity"><span>Ecosystem Activity</span><strong>82%</strong><i style="--level: 82%"></i></article>
+              </div>
+              <p class="colony-note" id="mapNote">
+                Pollination influence is strongest through the western canopy corridor. ApiHive would treat this as a priority biodiversity mesh.
+              </p>
+            </aside>
+          </div>
+        </section>
+
+        <section class="analytics-section" id="analytics">
+          <div class="section-heading compact">
+            <p class="eyebrow">MadhuVachan Prototype Telemetry</p>
+            <h2>Scientific colony signals rendered as a cinematic ecological intelligence dashboard.</h2>
+          </div>
+          <div class="prototype-telemetry-grid">
+            <article class="telemetry-card" data-base="88" data-variance="4" data-tone="amber">
+              <div class="telemetry-card-head">
+                <span>Hive Stability</span>
+                <strong class="telemetry-value">88%</strong>
+              </div>
+              <div class="telemetry-visual">
+                <svg class="telemetry-ring" viewBox="0 0 120 120" aria-hidden="true">
+                  <circle class="ring-track" cx="60" cy="60" r="48"></circle>
+                  <circle class="ring-value" cx="60" cy="60" r="48"></circle>
+                </svg>
+                <canvas class="sparkline" data-seed="hive-stability"></canvas>
+              </div>
+              <i class="telemetry-bar" style="--level: 88%"></i>
+              <p>Comb rhythm and thermal order remain coherent across the prototype twin.</p>
+            </article>
+            <article class="telemetry-card alert" data-base="74" data-variance="8" data-tone="red">
+              <div class="telemetry-card-head">
+                <span>Queen Activity</span>
+                <strong class="telemetry-value">74%</strong>
+              </div>
+              <div class="telemetry-visual">
+                <svg class="telemetry-ring" viewBox="0 0 120 120" aria-hidden="true">
+                  <circle class="ring-track" cx="60" cy="60" r="48"></circle>
+                  <circle class="ring-value" cx="60" cy="60" r="48"></circle>
+                </svg>
+                <canvas class="sparkline" data-seed="queen-activity"></canvas>
+              </div>
+              <i class="telemetry-bar" style="--level: 74%"></i>
+              <p>Pheromone continuity is active, with small simulated recovery pulses.</p>
+            </article>
+            <article class="telemetry-card" data-base="92" data-variance="5" data-tone="amber">
+              <div class="telemetry-card-head">
+                <span>Pollination Radius</span>
+                <strong class="telemetry-value">92%</strong>
+              </div>
+              <div class="telemetry-visual">
+                <svg class="telemetry-ring" viewBox="0 0 120 120" aria-hidden="true">
+                  <circle class="ring-track" cx="60" cy="60" r="48"></circle>
+                  <circle class="ring-value" cx="60" cy="60" r="48"></circle>
+                </svg>
+                <canvas class="sparkline" data-seed="pollination-radius"></canvas>
+              </div>
+              <i class="telemetry-bar" style="--level: 92%"></i>
+              <p>Foraging influence expands through the virtual forest coverage mesh.</p>
+            </article>
+            <article class="telemetry-card alert" data-base="69" data-variance="11" data-tone="red">
+              <div class="telemetry-card-head">
+                <span>Swarm Density</span>
+                <strong class="telemetry-value">69%</strong>
+              </div>
+              <div class="telemetry-visual">
+                <svg class="telemetry-ring" viewBox="0 0 120 120" aria-hidden="true">
+                  <circle class="ring-track" cx="60" cy="60" r="48"></circle>
+                  <circle class="ring-value" cx="60" cy="60" r="48"></circle>
+                </svg>
+                <canvas class="sparkline" data-seed="swarm-density"></canvas>
+              </div>
+              <i class="telemetry-bar" style="--level: 69%"></i>
+              <p>Movement density rises during simulated environmental transitions.</p>
+            </article>
+            <article class="telemetry-card" data-base="81" data-variance="9" data-tone="amber">
+              <div class="telemetry-card-head">
+                <span>Acoustic Activity</span>
+                <strong class="telemetry-value">81%</strong>
+              </div>
+              <div class="telemetry-visual">
+                <svg class="telemetry-ring" viewBox="0 0 120 120" aria-hidden="true">
+                  <circle class="ring-track" cx="60" cy="60" r="48"></circle>
+                  <circle class="ring-value" cx="60" cy="60" r="48"></circle>
+                </svg>
+                <canvas class="sparkline" data-seed="acoustic-activity"></canvas>
+              </div>
+              <i class="telemetry-bar" style="--level: 81%"></i>
+              <p>Colony hum is modeled as a living acoustic signal layer.</p>
+            </article>
+            <article class="telemetry-card" data-base="86" data-variance="6" data-tone="amber">
+              <div class="telemetry-card-head">
+                <span>Ecosystem Health</span>
+                <strong class="telemetry-value">86%</strong>
+              </div>
+              <div class="telemetry-visual">
+                <svg class="telemetry-ring" viewBox="0 0 120 120" aria-hidden="true">
+                  <circle class="ring-track" cx="60" cy="60" r="48"></circle>
+                  <circle class="ring-value" cx="60" cy="60" r="48"></circle>
+                </svg>
+                <canvas class="sparkline" data-seed="ecosystem-health"></canvas>
+              </div>
+              <i class="telemetry-bar" style="--level: 86%"></i>
+              <p>Forest, hive, and pollinator signals converge into one stability index.</p>
+            </article>
+            <article class="telemetry-card" data-base="94" data-variance="3" data-tone="amber">
+              <div class="telemetry-card-head">
+                <span>Biodiversity Signal</span>
+                <strong class="telemetry-value">94%</strong>
+              </div>
+              <div class="telemetry-visual">
+                <svg class="telemetry-ring" viewBox="0 0 120 120" aria-hidden="true">
+                  <circle class="ring-track" cx="60" cy="60" r="48"></circle>
+                  <circle class="ring-value" cx="60" cy="60" r="48"></circle>
+                </svg>
+                <canvas class="sparkline" data-seed="biodiversity-signal"></canvas>
+              </div>
+              <i class="telemetry-bar" style="--level: 94%"></i>
+              <p>Multi-species richness is visualized as a strong ecological resonance.</p>
+            </article>
+            <article class="telemetry-card voice-card" data-base="79" data-variance="7" data-tone="amber">
+              <div class="telemetry-card-head">
+                <span>Colony Energy</span>
+                <strong class="telemetry-value">79%</strong>
+              </div>
+              <div class="telemetry-visual">
+                <svg class="telemetry-ring" viewBox="0 0 120 120" aria-hidden="true">
+                  <circle class="ring-track" cx="60" cy="60" r="48"></circle>
+                  <circle class="ring-value" cx="60" cy="60" r="48"></circle>
+                </svg>
+                <canvas class="sparkline" data-seed="colony-energy"></canvas>
+              </div>
+              <i class="telemetry-bar" style="--level: 79%"></i>
+              <p id="voicePreview">We are mapping sweetness through shade and sun.</p>
+            </article>
+          </div>
+        </section>
+
+        <section class="voice-section" id="voice">
+          <div class="voice-atmosphere" aria-hidden="true">
+            <span></span><span></span><span></span><span></span>
+          </div>
+          <div class="voice-story-panel" data-voice-state="Healthy">
+            <div class="voice-panel-header">
+              <p class="eyebrow">The Hive Speaks</p>
+              <div class="voice-state-tabs" role="tablist" aria-label="Colony voice state">
+                <button class="active" type="button" data-voice-state="Healthy" role="tab" aria-selected="true">Healthy</button>
+                <button type="button" data-voice-state="Queenless" role="tab" aria-selected="false">Queenless</button>
+                <button type="button" data-voice-state="Stress" role="tab" aria-selected="false">Stress</button>
+                <button type="button" data-voice-state="Swarming" role="tab" aria-selected="false">Swarming</button>
+              </div>
+            </div>
+            <div class="voice-story-content">
+              <span class="voice-kicker" id="voiceKicker">Colony state: Healthy</span>
+              <h2 id="voiceLine">"The hive breathes in harmony. Foragers move with purpose beneath the flowering canopy."</h2>
+              <p id="voiceBody">
+                MadhuVachan translates simulated hive telemetry into a human-readable emotional signal, helping people feel colony health as ecological story.
+              </p>
+            </div>
+            <div class="voice-signal-row">
+              <article>
+                <span>Rhythm</span>
+                <strong id="voiceRhythm">Harmonic</strong>
+              </article>
+              <article>
+                <span>Light</span>
+                <strong id="voiceLight">Amber calm</strong>
+              </article>
+              <article>
+                <span>Motion</span>
+                <strong id="voiceMotion">Purposeful drift</strong>
+              </article>
+            </div>
+            <button class="primary-action" id="nextVoice" type="button">Hear next signal</button>
+          </div>
+        </section>
+      </main>
+      <footer class="site-footer">
+        MadhuVachan — a hackathon prototype built on the long-term vision of ApiHive.
+      </footer>
+    </div>
+    <script type="module" src="/src/main.jsx"></script>
+  </body>
+</html>
